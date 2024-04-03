@@ -18,7 +18,7 @@ This usually happens after few milliseconds in the form of a message with identi
 ```
 2C1 # 30 00 00 00 00 00 00 00
 ```
-Afterwards, data frames can be send in rapid succession.
+Afterwards, data frames can be sent in rapid succession.
 
 ### Text formatting
 These displays have some basic ability to format how the text is displayed on screen. Formatting strings have to be included in each line preceding the text you're printing to the display and as such they count towards the total character count. Each of these "formatting commands" is prefixed with an escape char which is not visible in the browser (0x1B).
@@ -28,9 +28,11 @@ These displays have some basic ability to format how the text is displayed on sc
 
 [fS_dm - 7 chars, results in reduced size text, aligned to the left side of the screen
 
-[cm - 4 chars, results in centered text of the screen
+[cm - 4 chars, results in centered text
+```
 
-Few more which I have not tested - I believe these only apply to GID and CID:
+Few more which I have not tested - I believe these only apply to GID and CID, possibly formatting in the "Audio" source selection menu:
+```
 [lm
 [tr31m
 [tl34m
@@ -94,4 +96,4 @@ This "research" has been conducted using following display modules:
 - 2008 Astra H CID
 - 2009 Astra H GID
 
-Most of my testing is done on a '06 VC GID + CD30MP3 (Delphi-Grundig), as that is what I have on hand. Some additional sanity checks before doing major releases are done with BID+CD30MP3 and, of course, in my vehicle with GID+CD70Navi.
+Most of my testing is done on a '06 VC GID + CD30MP3 (Delphi-Grundig), as that is what I have on hand. Some additional sanity checks before major releases are done with BID+CD30MP3 and, of course, in my vehicle with GID+CD70Navi.
