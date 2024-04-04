@@ -40,7 +40,7 @@ Few more which I have not tested - I believe these only apply to GID and CID, po
 ```
 
 ### Sending an empty field or clearing a field
-In order to clear a field on the screen you can either send a line containing nothing (with specified lenght of 0) or containing a whitespace, ommiting the formatting data (then the lenght should be 1). Factory radios do it using the latter method.
+In order to clear a field on the screen you can either send a line containing nothing (with specified length of 0) or containing a whitespace, omiting the formatting data (then the length should be 1). Factory radios do it using the latter method.
 If you don't clear a text field it will clear itself after some time.
 
 ### Single line displays (TID, BID, 1-line GID)
@@ -50,8 +50,8 @@ When sending text strings to a single-line display you can skip sending strings 
 ## Pitfalls to avoid
 
 ### Unrecognized chars
-When sending whatever text to the display you have to account for the fact that in case the letter is not recognized it will not get printed to the display (sic) but the text coming after the unrecognized character will not be displayed as well, even if it is valid.
-If you were to send a sequence containing three strings destined for the album, title and artist fields on the main display, such as this:
+When sending any text to the display you have to account for the fact that in case the letter is not recognized it will not get printed to the display (sic) but the text coming after the unrecognized character will not be displayed as well, even if it is valid.
+If you were to send a sequence containing three strings meant for the album, title and artist fields on the main audio screen, such as this:
 ```
 dolor sit amet
 Lorem ∆ ipsum
@@ -63,7 +63,7 @@ dolor sit amet
 Lorem 
 consectetur adipiscing
 ```
-As you can see, this does not apply to data after the offending string. Other strings are unaffected, even if they were transmitted after the one containing unrecognized chars. In my case I filter out entire ranges of not supported chars as part of the conversion to UTF-16, but even that has some issues. Character support may vary between the same model of a display with different firmware versions.
+As you can see, this does not apply to data after the offending string. Other strings are unaffected, even if they were transmitted after the one containing unrecognized chars. In my case I filter out entire ranges of unsupported chars as part of the conversion to UTF-16, but even that has some issues. Character support may vary between the same model of a display with different firmware versions.
 
 ### Messages containing no unused data are ignored
 Let's say that the last part of the message containing text meant to be displayed will contain only useful data:
@@ -75,14 +75,14 @@ In this case we have UTF-16 text (please note that the upper surrogate of "a" (0
 0x(00)61 0x0073 0x0068 0x0069
 ```
 Even if the amount of data and character count have been specified properly, **EVERYTHING** we have just transmitted would be ignored. Why - no idea.
-I found a good workaround for this problem is to add a space in the last text field you're writing to, so there is always some unused data in the last message. Example:
+I found that a good workaround for this problem is to add a space in the last text field you're writing to, so there is always some unused data in the last message. Example:
 ```
 6C1 # 22 61 00 73 00 68 00 69
 6C1 # 23 00 20 AA BB CC DD EE
 	       ^------------^ unused data
 ```
 Now that the last message has been padded with an additional whitespace character (0x0020), remember to reflect that change in char count that comes after specifying the field you're writing to (which is why I prepare the whole message before sending anything) and the total payload (first message, databytes 1 and 4). Whatever is in those 5 bytes at the end does not matter but they have to be transmitted. 
-Simple way to check for this is to count how many bytes are to be transmitted (that is required anyway since the first message has to specify total payload in bytes) and check the remainder after dividing it by 7. If it's 0, then add some character.
+Simple way to check for this is to count how many bytes are to be transmitted (that is required anyway since the first message has to specify total payload in bytes) and check the remainder after dividing it by 7. If it's 0, then add a space at the end.
 
 ### CAN arbitration and errors
 When writing to displays, some collision is to be expected, due to the radio sending its text payload approximately every 5 seconds when printing "Aux" (and more often if you're interacting with the radio or there's some RDS data, of course). Good approach is to watch for the size of the total message payload (message id 0x6C1, databyte 1) and wait for the radio to finish its business before sending your data.
