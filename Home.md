@@ -46,6 +46,12 @@ If you don't clear a text field it will clear itself after some time.
 ### Single line displays (TID, BID, 1-line GID)
 When sending text strings to a single-line display you can skip sending strings to IDs other than 10 (equivalent to the middle line of a 3-line displays like GID and CID). It is not necessary but it saves some processing time.
 
+### Preventing radios from updating the display
+It is possible to abuse ISO 15765-2 flow control in order to have the radio stop its transmission before the whole message is sent, which will result in the display not updating with "Aux". Just transmit a message with identifier 0x2C1, with databyte 0 value of 0x32 - this tells the transmitting node to abort its transmission. 
+```
+2C1 # 32 00 00 00 00 00 00 00
+```
+Note that factory radios don't like their messages blocked repeatedly and will call it quits at some point, resulting either in radio rebooting or abrupt shutdown of all devices connected on the bus.
 
 ## Pitfalls to avoid
 
