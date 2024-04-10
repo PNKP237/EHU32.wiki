@@ -53,7 +53,7 @@ It is possible to abuse ISO 15765-2 flow control in order to have the radio stop
 ```
 Note that factory radios don't like their messages blocked repeatedly and will call it quits at some point, resulting either in radio rebooting or abrupt shutdown of all devices connected on the bus.
 
-Another approach is to abuse variable frame separation time, which is set by the node which is meant to receive the message, but if you're faster, you can basically tell the radio to wait up to 127 ms between each frame. The value is set by databyte 2.
+Another approach is to abuse variable frame separation time, which is set by the node meant to receive the message, but if you're faster, you can basically tell the radio to wait up to 127 ms between each frame. The value is set by databyte 2.
 ```
 2C1 # 30 00 7F 00 00 00 00 00
 ```
