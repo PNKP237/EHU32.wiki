@@ -101,7 +101,69 @@ When writing to displays, some collision is to be expected, due to the radio sen
 
 ***
 
-## Tested hardware
+# GM's diagnostic protocol (measurement blocks)
+
+Diagnostic tools, such as Tech2 and OP-COM make use of GM's protocol to request data from various modules present in the vehicle. It is possible to request that data in several combinations - this is extremely useful in terms of this project, as ESP32 only has a single CAN peripheral. Medium-speed CAN is especially limited in terms of how much data is available to be sniffed passively.
+
+### Requesting measurement blocks from displays over MS-CAN
+This allows to request data such as outside temperature, coolant temperature, ignition status, speed and few more. Tested with GID, although CID should work as well.
+Measurement blocks can be requested in one or more messages. Example request:
+```
+246 # 07 AA 03 01 0B 0E 11 5E
+               ^------------^ Databytes 3 to 7 - measurement blocks, each databyte specifies a desired measurement block
+         ^---^ Databytes 1,2 - command requesting measurement blocks (there's some function to the databyte 2 but I'm not sure)
+      ^^ Databyte 0 - amount of bytes in message(s) 
+```
+The display will respond with identifier 0x546:
+```
+546 # 01 00 00 00 00 00 00 00
+546 # 0B 00 00 00 00 71 FF 7F
+546 # 0E 00 00 00 00 00 00 00
+546 # 11 FF 00 00 00 00 00 00
+546 # 5E A6 08 00 B4 D4 02 3B
+      ^^
+```
+Notice that databyte 0 of each message specifies which measurement block the message is referencing.
+In my extremely limited testing I have found that block 0B contains data such as engine coolant temperature - databyte 5, the value in celsius is offset by -40.
+
+It is possible to request less data - let's say we only want block 0B. In such case we fill the message with identical bytes specifing the measurement block, like so:
+```
+246 # 07 AA 03 0B 0B 0B 0B 0B
+```
+Requesting two measurement blocks - in this case we receive 0E and 0B:
+```
+246 # 07 AA 03 0E 0B 0B 0B 0B
+```
+### Requesting more measurements
+It is also possible to request more measurement blocks than 5 by encoding the request in multiple packets. Example:
+```
+246 # 10 08 AA 03 01 0B 0E 11
+```
+in this case you need to wait for a flow control message from the display before you continue transmitting:
+```
+646 # 30 00 00 00 00 00 00 00
+```
+Afterwards, continue sending messages specifying more measurement blocks:
+```
+246 # 21 5E 19 00 00 00 00 00
+```
+The display will now send all the measurement blocks:
+```
+546 # 01 00 00 00 00 00 00 00
+546 # 0B 00 00 00 00 71 FF 7F
+546 # 0E 00 00 00 00 00 00 00
+546 # 11 FF 00 00 00 00 00 00
+546 # 5E A6 08 00 B4 D4 02 3B
+546 # 19 00 7F 00 00 FF 06 07
+```
+### Repeated measurements
+If you have already requested a set of measurement blocks at least once and received them, you can send a simple message as follows:
+```
+246 # 01 3E 00 00 00 00 00 00
+```
+The display will respond with all previously requested measurement blocks, without the need to specify them all over again.
+
+# Tested hardware
 This "research" has been conducted using following display modules:
 - 2005 Astra H BID
 - 2006 Vectra C GID
@@ -109,3 +171,5 @@ This "research" has been conducted using following display modules:
 - 2009 Astra H GID
 
 Most of my testing is done on a '06 VC GID + CD30MP3 (Delphi-Grundig), as that is what I have on hand. Some additional sanity checks before major releases are done with BID+CD30MP3 and, of course, in my vehicle with GID+CD70Navi.
+
+
