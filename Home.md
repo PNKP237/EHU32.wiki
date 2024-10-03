@@ -124,7 +124,10 @@ The display will respond with identifier 0x546:
       ^^
 ```
 Notice that databyte 0 of each message specifies which measurement block the message is referencing.
-In my extremely limited testing I have found that block 0B contains data such as engine coolant temperature - databyte 5, the value in celsius is offset by -40.
+
+In my extremely limited testing I have found that block 0B contains data such as **engine coolant temperature** - databyte 5, the value in celsius is offset by -40.
+
+Additionally, block 0E specifies **actual speed of the vehicle**, represented by databytes 2 (upper byte) and 3 (lower byte). Divide the resulting 16-bit value by 128 and you get current speed in km/h. Unfortunately this will overflow if you're going more faster than 511 km/h, but I have yet to test that out.
 
 It is possible to request less data - let's say we only want block 0B. In such case we fill the message with identical bytes specifing the measurement block, like so:
 ```
