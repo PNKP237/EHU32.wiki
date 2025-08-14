@@ -109,9 +109,10 @@ Diagnostic tools, such as Tech2 and OP-COM make use of GM's protocol to request 
 This allows to request data such as outside temperature, coolant temperature, ignition status, speed and few more. Tested with GID, although CID should work as well.
 Measurement blocks can be requested in one or more messages. Example request:
 ```
-246 # 07 AA 03 01 0B 0E 11 5E
+246 # 05 AA 01 01 0B 0E 11 5E
                ^------------^ Databytes 3 to 7 - measurement blocks, each databyte specifies a desired measurement block
-         ^---^ Databytes 1,2 - command requesting measurement blocks (there's some function to the databyte 2 but I'm not sure)
+            ^^ Databyte 2 - how many repeated measurements you'd like (my suggestion is to keep it to 1 as to not spam the bus)
+         ^^ Databytes 1 - command requesting measurement blocks
       ^^ Databyte 0 - amount of bytes in message(s) 
 ```
 The display will respond with identifier 0x546:
@@ -127,20 +128,20 @@ Notice that databyte 0 of each message specifies which measurement block the mes
 
 In my extremely limited testing I have found that block 0B contains data such as **engine coolant temperature** - databyte 5, the value in celsius is offset by -40.
 
-Additionally, block 0E specifies **actual speed of the vehicle**, represented by databytes 2 (upper byte) and 3 (lower byte). Divide the resulting 16-bit value by 128 and you get current speed in km/h. Unfortunately this will overflow if you're going more faster than 511 km/h, but I have yet to test that out.
+Additionally, block 0E specifies **actual speed of the vehicle**, represented by databytes 2 (upper byte) and 3 (lower byte). Divide the resulting 16-bit value by 128 and you get current speed in km/h. Unfortunately this will overflow if you're going faster than 511 km/h, but I have yet to test that out.
 
 It is possible to request less data - let's say we only want block 0B. In such case we fill the message with identical bytes specifing the measurement block, like so:
 ```
-246 # 07 AA 03 0B 0B 0B 0B 0B
+246 # 03 AA 01 03
 ```
 Requesting two measurement blocks - in this case we receive 0E and 0B:
 ```
-246 # 07 AA 03 0E 0B 0B 0B 0B
+246 # 04 AA 01 0E 0B
 ```
 ### Requesting more measurements
 It is also possible to request more measurement blocks than 5 by encoding the request in multiple packets. Example:
 ```
-246 # 10 08 AA 03 01 0B 0E 11
+246 # 10 08 AA 01 01 0B 0E 11
 ```
 in this case you need to wait for a flow control message from the display before you continue transmitting:
 ```
@@ -173,6 +174,6 @@ This "research" has been conducted using following display modules:
 - 2008 Astra H CID
 - 2009 Astra H GID
 
-Most of my testing is done on a '06 VC GID + CD30MP3 (Delphi-Grundig), as that is what I have on hand. Some additional sanity checks before major releases are done with BID+CD30MP3 and, of course, in my vehicle with GID+CD70Navi.
+Most of my testing is done on a '06 VC GID + '05 CD70Navi (Siemens VDO) + '09 UHP, as that is what I have on hand. Some additional sanity checks before releases are done with '06 VD GID + CD30MP3 (Delphi-Grundig), '05 BID + '09 CD30MP3 (Delphi-Grundig) and, of course, in my vehicle with '09 GID + '07 CD70Navi.
 
 
