@@ -23,6 +23,8 @@ Audio ground can be soldered to any ground point on the PCB, such as the large s
 
 In my experience, it is highly desirable to bypass the TDA8579 input amplifier to enjoy the best possible audio quality. This is fully reversible - all you need is two capacitors (through-hole 220nF or 470nF caps will be the easiest to install).
 
+<img width="1561" height="982" alt="2025-08-15_04-44-33" src="https://github.com/user-attachments/assets/74aaab14-cbec-41c7-b5ec-a16601e91370" />
+
 ![IMG_20250811_142827659](https://github.com/user-attachments/assets/d1782478-ec68-46a0-9cf8-5d7bbef934b1)
 
 Add a generous amount of solder to the two highlighted capacitors and "slide" them out of the place with your soldering iron while holding them with tweezers. Solder one side of the capacitor to some ground point so you don't lose the original caps.
