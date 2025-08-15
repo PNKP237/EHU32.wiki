@@ -12,11 +12,11 @@ Disasseble the CD70 headunit. Remove the front panel (unscrew the copper side pl
 Now you'll have to install the 4 resistors. If you have solder wick, wick the 8 pads clean of solder, then tin 4 pads on the right. Take the resistor with tweezers and slide it in place while heating up the pad on the right, repeat for the remaining 3 resistors. Add solder to the other pad, afterwards verify connections with a multimeter.
 Install the previously removed shielding. 
 
-<img width="1078" height="961" alt="2025-08-15_01-21-42" src="https://github.com/user-attachments/assets/1e81da7b-dd46-4c68-ba1a-94732d767dcd" />
+<img width="1393" height="970" alt="2025-08-15_17-51-46" src="https://github.com/user-attachments/assets/e122452b-d673-4c9d-9179-dbee8b017aca" />
 
-All that's left is adding the to capacitors on the other side of the PCB. If you're using ceramic caps, just place them on the designated pads. The capacitor on the left is the left channel, while the one on the right is the right channel. Use the leftmost pads to route the input audio signal (ie. from PCM5102).
+All that's left is adding the capacitors on the other side of the PCB. If you're using ceramic caps, just place them on the designated pads. The capacitor on the left is the left channel, while the one on the right is the right channel. Use the leftmost pads (_CAP) to route the input audio signal (ie. from PCM5102).
 
-If you're using through-hole caps, it's better to solder them directly to the PCM5102 board and then use a flexible wire to connect the audio channels to the PCB in order to avoid unnecessary strain (and possible damage) on the solder pads on CD70's PCB.
+If you're using through-hole caps, it's better to solder them directly to the PCM5102 board and then use a flexible wire to connect the audio channels to the PCB - pads labeled with Aux_R and Aux_L - in order to avoid unnecessary strain (and possible damage) on the solder pads on CD70's PCB.
 Audio ground can be soldered to any ground point on the PCB, such as the large square pad of the place where TDA8579 would be located.
 
 ### Bypassing TDA8579 to achieve the best possible dynamic range (for factory installed Aux)
