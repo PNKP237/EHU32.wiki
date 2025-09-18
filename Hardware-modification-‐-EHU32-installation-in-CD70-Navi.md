@@ -1,7 +1,16 @@
 ### Soldering the minimal necessary components to enable the Aux input in any CD70 Navi
 
-Required tools: fine tweezers, fine-tip soldering iron, solder, something to clean the tip with. Solder wick can help as well, if you know how to use it.
-Required components: Resistors - 2x 100k 0603, 2x 47k 0603; Capacitors - 2x 220nF (or 470nF) through-hole film caps (ceramic 0805 or 0603 will work as well), alternatively you can use 33k and 39k 0603 resistors;
+Required tools: 
+1. fine tweezers, 
+2. fine-tip soldering iron,
+3. solder,
+4. something to clean the tip with. 
+5. Solder wick can help as well, if you know how to use it.
+
+
+Required components: 
+1. Resistors - 2x 100k 0603, 2x 47k 0603; alternatively you can use 33k and 39k 0603 resistors;
+2. Capacitors - 2x 220nF (or 470nF) through-hole film caps (ceramic 0805 or 0603 will work as well), 
 
 Note that this requires some experience with SMD soldering, if you're not sure whether you're capable of doing this, you're better off having someone else do the soldering.
 
@@ -31,7 +40,7 @@ Add a generous amount of solder to the two highlighted capacitors and "slide" th
 
 ![IMG_20250811_143614135](https://github.com/user-attachments/assets/8446ffed-ce5d-4310-b235-6ce5ef01e0b4)
 
-As for soldering the audio input to the bypassed TDA8579 refer to the last steps of "Soldering the minimal necessary components to enable the Aux input in any CD70 Navi" (above this one).
+As for soldering the audio input to the bypassed TDA8579 refer to the last steps of "[Soldering the minimal necessary components to enable the Aux input in any CD70 Navi](https://github.com/PNKP237/EHU32/wiki/Hardware-modification-%E2%80%90-EHU32-installation-in-CD70-Navi#soldering-the-minimal-necessary-components-to-enable-the-aux-input-in-any-cd70-navi)" (above this one).
 
 
 ---------------
@@ -40,9 +49,17 @@ As for soldering the audio input to the bypassed TDA8579 refer to the last steps
 Required hardware: CD burner, blank CD-R, ESP32 with a CAN transceiver (alternatively OPCOM/Tech2).
 Required software: ImgBurn, 2007 or 2008 Navi software image file.
 
-Burn the CD-R using the *.ccd image file with ImgBurn. IMPORTANT: BURN AT THE LOWEST POSSIBLE SPEED SUPPORTED BY YOUR CD BURNER. Burning at higher speed than 10x will make it unreadable by the headunit, leading to a failed update which has a 100% chance to brick your CD70 unit.
+Burn the CD-R using the *.ccd image file with ImgBurn. 
 
-Go to your car, turn on the radio and insert the update CD-R into the Navi drive, then go ahead with the update. Your vehicle will be immobilized for at least 10 minutes, otherwise you risk bricking your headunit - if the engine is running, don't turn it off; if the engine is not running, don't attempt to start it. After the update is complete you will have to either use OPCOM or my ESP32 sketch to program a different Code Index in order to enable the Aux input.
+> [!WARNING]
+> BURN AT THE LOWEST POSSIBLE SPEED SUPPORTED BY YOUR CD BURNER. Burning at higher speed than 10x will make it unreadable by the headunit, leading to a failed update which has a 100% chance to brick your CD70 unit.
+
+
+Go to your car, turn on the radio and insert the update CD-R into the Navi drive, then go ahead with the update. 
+
+> [!WARNING]
+> Your vehicle will be immobilized for at least 10 minutes, otherwise you risk bricking your headunit - if the engine is running, don't turn it off; if the engine is not running, don't attempt to start it. 
+After the update is complete you will have to either use OPCOM or my ESP32 sketch to program a different Code Index in order to enable the Aux input.
 
 
 --------------
